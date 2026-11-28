@@ -1,0 +1,20 @@
+{
+  "model_name": "modelo_vit_siniestros",
+  "active_version": "1.0.0",
+  "backbone": "google/vit-base-patch16-224",
+  "framework": "PyTorch / HuggingFace Transformers",
+  "num_classes": 14,
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "production-ready",
+      "artifact_uri": "models/modelo_vit_siniestros_v1.0.0",
+      "pricing_catalog_version": "v1.0",
+      "validation_metrics": {
+        "accuracy": 0.86,
+        "max_latency_ms": 1500,
+        "confidence_threshold": 0.50
+      }
+    }
+  ]
+}

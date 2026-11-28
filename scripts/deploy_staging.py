@@ -1,0 +1,50 @@
+# 1. Importaciones para simular el despliegue continuo basado en manifiesto GitOps
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+import yaml
+
+
+def f_ejecutar_despliegue_simulado(
+    p_ruta_manifest: Path,
+    p_ruta_registry: Path,
+    p_ruta_tabulador: Path
+) -> dict:
+    """2. Valida manifiesto GitOps, registro de modelos y tabulador de costos, y genera estado de despliegue."""
+    with p_ruta_manifest.open("r", encoding="utf-8") as v_f_manifest:
+        v_manifest = yaml.safe_load(v_f_manifest)
+
+    with p_ruta_registry.open("r", encoding="utf-8") as v_f_registry:
+        v_registry = json.load(v_f_registry)
+
+    assert p_ruta_tabulador.exists() and p_ruta_tabulador.is_file(), "No existe datos/tabulador_costos_muestra.csv"
+
+    v_spec = v_manifest["spec"]
+    v_modelo_manifest = v_spec["model"]["name"]
+    v_version_manifest = v_spec["model"]["version"]
+
+    assert v_modelo_manifest == v_registry["model_name"], "El nombre del modelo no coincide con el registro"
+    assert v_version_manifest == v_registry["active_version"], "La version del modelo no coincide con la activa"
+
+    v_estado_despliegue = {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "environment": "staging-simulado",
+        "status": "DEPLOYED",
+        "model_name": v_modelo_manifest,
+        "model_version": v_version_manifest,
+        "tabulador_archivo": str(p_ruta_tabulador),
+        "service_image": v_spec["service"]["image"],
+        "replicas": v_spec["service"]["replicas"],
+        "max_latency_ms": v_spec["observability"]["max_latency_ms"],
+        "confidence_threshold": v_spec["observability"]["confidence_threshold"]
+    }
+    return v_estado_despliegue
+
+
+if __name__ == "__main__":
+    v_resultado = f_ejecutar_despliegue_simulado(
+        Path("config/deploy_manifest.yaml"),
+        Path("artifacts/model_registry.json"),
+        Path("datos/tabulador_costos_muestra.csv")
+    )
+    print(json.dumps(v_resultado, indent=2))
