@@ -1,0 +1,33 @@
+name: MLOps & GitOps Pipeline - Siniestros ViT
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  ci-validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pyyaml pandas fastapi httpx
+
+      - name: Validate Python syntax and GitOps manifest
+        run: |
+          python -m compileall -q fuentes tests || python -m compileall -q tests
+          python -c "import yaml; yaml.safe_load(open('config/deploy_manifest.yaml', encoding='utf-8')); print('Manifiesto GitOps valido')"
+
+      - name: Run pytest suite
+        run: |
+          pytest -v tests/

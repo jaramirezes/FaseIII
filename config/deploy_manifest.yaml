@@ -1,0 +1,24 @@
+apiVersion: mlops.siniestros.io/v1alpha1
+kind: SiniestrosDeployment
+metadata:
+  name: api-siniestros-vit
+  environment: staging-simulado
+spec:
+  model:
+    name: modelo_vit_siniestros
+    backbone: google/vit-base-patch16-224
+    version: "1.0.0"
+    artifact_path: modelo_vit_siniestros
+  pricing_catalog:
+    path: tabulador_costos_siniestros.csv
+  observability:
+    tracking_db: mlflow.db
+    monitoring_log: monitoring.log
+    incidents_log: incidents.log
+    max_latency_ms: 1500
+    min_confidence_threshold: 0.50
+  runtime:
+    api_module: fuentes.main:app
+    ui_module: fuentes/frontend.py
+    container_image: api-siniestros-vit:latest
+    replicas: 1
