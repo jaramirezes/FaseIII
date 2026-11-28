@@ -1,6 +1,6 @@
-# 1. Importaciones para simular el despliegue continuo basado en manifiesto GitOps
-import json
+# 1. Importaciones para validar manifiesto GitOps, registro de modelos y simular despliegue en staging
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 import yaml
 
@@ -28,15 +28,15 @@ def f_ejecutar_despliegue_simulado(
 
     v_estado_despliegue = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-        "environment": "staging-simulado",
+        "environment": v_manifest["metadata"]["environment"],
         "status": "DEPLOYED",
         "model_name": v_modelo_manifest,
         "model_version": v_version_manifest,
         "tabulador_archivo": str(p_ruta_tabulador),
-        "service_image": v_spec["service"]["image"],
-        "replicas": v_spec["service"]["replicas"],
+        "service_image": v_spec["runtime"]["container_image"],
+        "replicas": v_spec["runtime"]["replicas"],
         "max_latency_ms": v_spec["observability"]["max_latency_ms"],
-        "confidence_threshold": v_spec["observability"]["confidence_threshold"]
+        "confidence_threshold": v_spec["observability"]["min_confidence_threshold"]
     }
     return v_estado_despliegue
 
