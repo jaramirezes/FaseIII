@@ -10,7 +10,7 @@ spec:
     version: "1.0.0"
     artifact_path: modelo_vit_siniestros
   pricing_catalog:
-    path: tabulador_costos_siniestros.csv
+    path: datos/tabulador_costos_siniestros.csv
   observability:
     tracking_db: mlflow.db
     monitoring_log: monitoring.log
