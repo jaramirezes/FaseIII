@@ -24,9 +24,10 @@ def cargar_recursos():
     global v_modelo_vit, v_image_processor, v_df_tabulador, v_clases_dano, v_device
     
     v_directorio_actual = os.path.dirname(os.path.abspath(__file__))
+    v_directorio_base = os.path.abspath(os.path.join(v_directorio_actual, ".."))
     
     # 1. Cargar el tabulador de costos
-    v_ruta_tabulador = os.path.join(v_directorio_actual, "carga", "tabulador_costos_siniestros.csv")
+    v_ruta_tabulador = os.path.join(v_directorio_base, "datos", "tabulador_costos_siniestros.csv")
 
     if os.path.exists(v_ruta_tabulador):
         v_df_tabulador = pd.read_csv(v_ruta_tabulador)
@@ -35,7 +36,7 @@ def cargar_recursos():
         print("No se encontró el dataset tabulador de costos.")
 
     # 2. Cargar el modelo ViT entrenado localmente
-    v_directorio_modelo = os.path.join(v_directorio_actual, "modelo_vit_siniestros")
+    v_directorio_modelo = os.path.join(v_directorio_base, "modelo_vit_siniestros")
     print("Cargando modelo ViT y procesador en FastAPI...")
     
     v_image_processor = AutoImageProcessor.from_pretrained(v_directorio_modelo, local_files_only=True)
