@@ -21,8 +21,8 @@ jobs:
       - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install pytest pyyaml pandas fastapi httpx
+          pip install torch --index-url https://download.pytorch.org/whl/cpu  
+          pip install pytest pyyaml pandas fastapi httpx Pillow
           
       - name: Validate Python syntax and GitOps manifest
         run: |
