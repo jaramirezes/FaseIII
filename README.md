@@ -36,7 +36,18 @@ FaseIII
 │   ├── Pipeline Automatizado.pdf               # Documento explicativo
 │   ├── Reporte Técnico de Operación.pdf      	# Documento técnico de operación
 │   ├── Portafolio Técnico-Estratégico.pptx  	  # Portfolio técnico-estratégico
-│   └── Presentación en video.mp4              	# Simulación de entrevista y presentación profesional en formato de video (MP4)
+│   ├── Presentación en video.mp4              	# Simulación de entrevista y presentación profesional en formato de video (MP4)
+│   └── evidencias/                                         # Capturas de validación, despliegue y gobernanza
+│       ├── 01_github_actions_integracion_continua.png      # Integración continua en GitHub Actions (vista 1)
+│       ├── 02_github_actions_integracion_continua.png      # Integración continua en GitHub Actions (vista 2)
+│       ├── 03_Ejecutar Pruebas.png                         # Ejecución de pruebas automatizadas
+│       ├── 04_health check.png                             # Verificación de estado (health check) de la API
+│       ├── 05_Observabilidad contenedor Docker.png         # Logs y carga de recursos en contenedor Docker
+│       ├── 06_Despliegue automatizado.png                  # Registro JSON de despliegue automatizado (GitOps)
+│       ├── 07_Pruebas interactivas del endpoint de inferencia de la API.png  # Prueba interactiva de inferencia y valuación
+│       ├── 08_Descarga tabulador.png                      # Consulta y descarga del tabulador de costos
+│       ├── 09_Trazabilidad de auditoria.png                # Bitácoras y trazabilidad de auditoría
+│       └── 10_Docker activo.png                          # Estado activo del entorno y contenedor Docker[cite: 7, 13, 14]
 ├── modelo_vit_siniestros/                     	# Modelo Vision Transformer (ViT) entrenado
 │   ├── config.json                           	# Archivo de configuración de la arquitectura ViT
 │   ├── model.safetensors                     	# Pesos del modelo optimizados con SafeTensors (Se encuentra en el release Versión 1.0 - Pesos del Modelo ViT y de ahí se lee)
