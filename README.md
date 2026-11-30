@@ -18,16 +18,16 @@ FaseIII
 │   └── model_registry.json                     # Registro de versión activa del modelo y metadatos
 ├── config/                                     # Archivos de configuración y manifiestos de despliegue
 │   └── deploy_manifest.yaml                    # Manifiesto declarativo de despliegue, réplicas y umbrales
-├── fuentes/                            	# Código fuente y scripts de observabilidad
-│   ├── Actividad8.ipynb                	# Notebook integral de desarrollo y pruebas
-│   ├── monitoring.py                   	# Motor de monitoreo, métricas y validación de SLOs
-│   ├── runbooks.py                     	# Playbooks automatizados de respuesta a incidentes
-│   ├── simulate_incidents.py           	# Simulador de degradación (Data Drift, latencia, fallos)
-│   ├── frontend.py                     	# Interfaz gráfica y de usuario para interacción
-│   ├── main.py                         	# Script principal de la API y puntos de entrada (Endpoints)
-│   ├── modelo_siniestros.py            	# Lógica de procesamiento y arquitectura de inferencia
+├── fuentes/                            	      # Código fuente y scripts de observabilidad
+│   ├── Actividad8.ipynb                	      # Notebook integral de desarrollo y pruebas
+│   ├── monitoring.py                   	      # Motor de monitoreo, métricas y validación de SLOs
+│   ├── runbooks.py                     	      # Playbooks automatizados de respuesta a incidentes
+│   ├── simulate_incidents.py           	      # Simulador de degradación (Data Drift, latencia, fallos)
+│   ├── frontend.py                     	      # Interfaz gráfica y de usuario para interacción
+│   ├── main.py                         	      # Script principal de la API y puntos de entrada (Endpoints)
+│   ├── modelo_siniestros.py            	      # Lógica de procesamiento y arquitectura de inferencia
 │   ├── validar_y_desplegar_gitops.ipynb        # validar manifiesto, registro y tabulador desde github
-│   └── simular.py                      	# Script de pruebas funcionales y simulación de peticiones
+│   └── simular.py                      	      # Script de pruebas funcionales y simulación de peticiones
 ├── datos/                                     	# Carpeta de insumos y catálogos base
 │   ├── imagenes_entrenamiento.zip            	# Dataset comprimido para entrenamiento
 │   └── tabulador_costos_siniestros.csv       	# Tabulador financiero de costos de siniestros
@@ -35,8 +35,8 @@ FaseIII
 │   ├── FaseIII.docx                            # Documento explicativo
 │   ├── Pipeline Automatizado.pdf               # Documento explicativo
 │   ├── Reporte Técnico de Operación.pdf      	# Documento técnico de operación
-│   ├── Portafolio Técnico-Estratégico.pptx  	# Portfolio técnico-estratégico
-│   └── Presentación en video                 	# Simulación de entrevista y presentación profesional en formato de video (MP4)
+│   ├── Portafolio Técnico-Estratégico.pptx  	  # Portfolio técnico-estratégico
+│   └── Presentación en video.mp4              	# Simulación de entrevista y presentación profesional en formato de video (MP4)
 ├── modelo_vit_siniestros/                     	# Modelo Vision Transformer (ViT) entrenado
 │   ├── config.json                           	# Archivo de configuración de la arquitectura ViT
 │   ├── model.safetensors                     	# Pesos del modelo optimizados con SafeTensors (Se encuentra en el release Versión 1.0 - Pesos del Modelo ViT y de ahí se lee)
@@ -44,10 +44,10 @@ FaseIII
 ├── tests/                                     	# Pruebas de validación y humo de la API
 │   ├── test_api_inference.ipynb              	# Pruebas interactivas del endpoint de inferencia de la API
 │   └── test_data_pipeline.ipynb              	# Evidencia de trazabilidad de auditoría para flujo para comprobar si el pipeline de datos pasó los controles antes del despliegue.
-├── dashboard_siniestros_real.html      	# Dashboard interactivo de monitoreo operacional
-├── incidents.log                       	# Registro histórico de alertas e incidentes disparados
-├── mlflow.db                           	# Base de datos SQLite para trazabilidad en MLflow
-├── monitoring.log                     		# Logs detallados de ejecución del sistema de monitoreo
+├── dashboard_siniestros_real.html      	      # Dashboard interactivo de monitoreo operacional
+├── incidents.log                       	      # Registro histórico de alertas e incidentes disparados
+├── mlflow.db                           	      # Base de datos SQLite para trazabilidad en MLflow
+├── monitoring.log                     		      # Logs detallados de ejecución del sistema de monitoreo
 ├── Dockerfile                                	# Configuración para la contenerización local
 ├── README.md                                 	# Documentación del proyecto
 └── requirements.txt                          	# Archivo de dependencias y librerías Python
